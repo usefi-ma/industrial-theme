@@ -5,7 +5,7 @@ Website document root: public/
 
 Open public/index.html for local review, or configure a local static server to serve public/ only. The website and its assets moved together, so all website-relative URLs are unchanged.
 
-Website hosting and search-indexing publication are NOT approved. The source repository may be public, with private/ excluded. The existing noindex, nofollow directive remains in place. When website publication is explicitly approved, deploy only the CONTENTS of public/. Never deploy the project root or private/.
+Public website hosting is approved by the user. Website URL: https://usefi-ma.github.io/industrial-theme/ . Search indexing remains unapproved, and the existing noindex, nofollow directive stays in place. GitHub Pages deploys only the CONTENTS of public/. Never deploy the project root or private/.
 
 PUBLIC WEBSITE
 - public/index.html
@@ -26,4 +26,4 @@ PRIVATE RECORDS — DO NOT DEPLOY
 - private/deployment-manifest.json — exact public deployment allowlist
 - private/cleanup-report.json — deletion inventory, before/after sizes, and verification results
 
-All current photographs were generated for this concept in this chat from text-only briefs. The final Hero framing edits used only the new generated outputs as inputs. Superseded images with incomplete commissioning or input-rights records were removed. Exact prompts, generation history, illustrative status, source masters, output hashes, and permitted-use references are retained in private/docs/image-audit.json. The website has not been deployed.
+All current photographs were generated for this concept in this chat from text-only briefs. The final Hero framing edits used only the new generated outputs as inputs. Superseded images with incomplete commissioning or input-rights records were removed. Exact prompts, generation history, illustrative status, source masters, output hashes, and permitted-use references are retained in private/docs/image-audit.json. Public hosting uses the dedicated GitHub Pages workflow; private records remain local.

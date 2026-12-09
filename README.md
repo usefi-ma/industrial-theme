@@ -31,7 +31,9 @@ Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in a browser.
 
 ## Website hosting
 
-The website entry point is `public/index.html`. A static host must serve the **contents of `public/`** as its site root. GitHub Pages deployment is not configured by this upload.
+[Open the public website](https://usefi-ma.github.io/industrial-theme/).
+
+The website entry point is `public/index.html`. The [GitHub Pages workflow](.github/workflows/deploy-pages.yml) deploys only the **contents of `public/`**. Changes pushed to `main` that affect the website trigger a deployment; the workflow can also be run manually from GitHub Actions.
 
 The existing `noindex, nofollow` directive is retained. Search indexing should remain disabled until separately approved.
 
