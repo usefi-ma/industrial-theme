@@ -1,0 +1,9 @@
+# Local image provenance, generation masters, and review records.
+/private/
+
+# Local configuration and operating-system files.
+/.env
+/.env.*
+.DS_Store
+Thumbs.db
+desktop.ini

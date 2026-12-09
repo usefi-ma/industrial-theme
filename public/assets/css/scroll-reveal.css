@@ -1,0 +1,65 @@
+/* Shared motion tokens for the About/Services review sample. */
+:root {
+  --reveal-duration: 700ms;
+  --reveal-distance: 24px;
+  --reveal-stagger: 100ms;
+  --reveal-easing: cubic-bezier(.22, .61, .36, 1);
+}
+
+.scroll-reveal {
+  opacity: 0;
+  translate: 0 var(--reveal-distance);
+  transition: opacity var(--reveal-duration) var(--reveal-easing),
+    translate var(--reveal-duration) var(--reveal-easing),
+    scale var(--reveal-duration) var(--reveal-easing);
+}
+.scroll-reveal.scroll-reveal--zoom { translate: none; scale: .97; }
+.hero .scroll-reveal { translate: calc(-1 * var(--reveal-distance)) 0; }
+.scroll-reveal:not(.is-revealed):not(:focus-within) { opacity: 0; }
+.scroll-reveal.is-revealed,
+.scroll-reveal:focus-within {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  transition-delay: calc(var(--reveal-order, 0) * var(--reveal-stagger));
+}
+
+@media (max-width: 992px) {
+  :root {
+    --reveal-duration: 600ms;
+    --reveal-distance: 16px;
+    --reveal-stagger: 70ms;
+  }
+}
+
+/* The first screen needs a visible, staggered entrance rather than one subtle block. */
+.hero {
+  --reveal-duration: 900ms;
+  --reveal-distance: 48px;
+  --reveal-stagger: 140ms;
+}
+.hero .scroll-reveal.is-revealed,
+.hero .scroll-reveal:focus-within {
+  translate: 0 0;
+  transition-delay: calc(180ms + var(--reveal-order, 0) * var(--reveal-stagger));
+}
+.hero .scroll-reveal.is-revealed {
+  animation: hero-copy-enter var(--reveal-duration) var(--reveal-easing) both;
+  animation-delay: calc(180ms + var(--reveal-order, 0) * var(--reveal-stagger));
+}
+@keyframes hero-copy-enter {
+  from { opacity: 0; translate: calc(-1 * var(--reveal-distance)) 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (max-width: 992px) {
+  .hero { --reveal-distance: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .scroll-reveal.scroll-reveal--zoom,
+  .scroll-reveal:not(.is-revealed):not(:focus-within) {
+    opacity: 1; translate: none; scale: 1; transition: none;
+  }
+  .hero .scroll-reveal { opacity: 1; translate: none; transition: none; }
+  .hero .scroll-reveal.is-revealed { animation: none; }
+}

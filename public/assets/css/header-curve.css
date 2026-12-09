@@ -1,0 +1,122 @@
+.header-curve { display: none; }
+
+.site-header, .hero {
+  /* Preserve the approved composition without oversized curves on ultrawide screens. */
+  --hero-art-width: min(100vw, 214vh);
+}
+.header-curve {
+  --hero-shared-photo: url("../images/welding-hero-panorama.webp");
+  --hero-shared-photo-size: cover;
+  --hero-shared-photo-position: center;
+  --hero-corner-top: calc(var(--hero-art-width) * -.04);
+  --hero-corner-right: calc(var(--hero-art-width) * -.03 + 20px);
+  display: block;
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+}
+.header-curve__photo {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  -webkit-mask: url("../images/header-curve-outer-mask.svg") left -20px / var(--hero-art-width) auto no-repeat;
+  mask: url("../images/header-curve-outer-mask.svg") left -20px / var(--hero-art-width) auto no-repeat;
+  mask-mode: alpha;
+}
+.header-curve__photo::before,
+.header-curve__corner::before {
+  content: "";
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  background-image: var(--hero-shared-photo);
+  background-size: var(--hero-shared-photo-size);
+  background-position: var(--hero-shared-photo-position);
+  background-repeat: no-repeat;
+}
+.header-curve__photo::before { top: 0; right: 0; }
+.header-curve__corner::before {
+  /* Cancel this window's offset so both crops share one viewport-sized image plane. */
+  top: calc(-1 * var(--hero-corner-top));
+  right: calc(-1 * var(--hero-corner-right));
+}
+.header-curve__photo::after {
+  content: "";
+  position: absolute;
+  /* Equal diameters give the visible cutout a true circular curvature. */
+  bottom: calc(var(--hero-art-width) * -.78);
+  left: calc(var(--hero-art-width) * -.58);
+  width: calc(var(--hero-art-width) * 1.16);
+  height: calc(var(--hero-art-width) * 1.16);
+  border-radius: 50%;
+  background: var(--color-graphite);
+}
+.hero { background-image: none; }
+/* Place the restored copy above the header artwork, within its lower-left cutout. */
+.hero { --hero-content-lift: calc(clamp(.75rem, 2.5vh, 1.5rem) + 20px); z-index: 11; background-color: transparent; }
+.hero__container {
+  display: block;
+  position: absolute;
+  left: clamp(1.25rem, 2.5vw, 3rem);
+  bottom: calc(clamp(1rem, 2vh, 2rem) + 50px + var(--hero-content-lift));
+  width: clamp(15rem, 35vw, 35rem);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.hero__content { max-width: 100%; }
+.hero__eyebrow {
+  margin-bottom: .4rem;
+  font-size: var(--font-size-hero-label);
+  letter-spacing: var(--letter-spacing-hero-label);
+}
+.hero__title { font-size: var(--font-size-hero-title); }
+.hero__accent { width: 4rem; height: 3px; margin-block: .65rem; }
+.hero__description {
+  margin-bottom: .75rem;
+  font-size: var(--font-size-hero-body);
+  line-height: var(--line-height-hero-body);
+}
+.hero__actions { gap: .5rem; }
+.hero__actions .theme-button {
+  min-height: 2.875rem;
+  padding: .65rem 1.1rem;
+  gap: .6rem;
+  font-size: var(--font-size-hero-button);
+}
+.header-curve__corner {
+  display: block;
+  position: absolute;
+  top: var(--hero-corner-top);
+  right: var(--hero-corner-right);
+  width: calc(var(--hero-art-width) * .36);
+  aspect-ratio: 960 / 843;
+  -webkit-mask: url("../images/header-corner-arc.png") center / contain no-repeat;
+  mask: url("../images/header-corner-arc.png") center / contain no-repeat;
+}
+.site-header__inner { position: relative; z-index: 1; }
+
+@media (min-width: 1200px) and (max-height: 700px) {
+  .hero__container { bottom: calc(1.5rem + var(--hero-content-lift)); }
+  .hero__actions .theme-button { min-height: 2.5rem; padding-block: .5rem; }
+}
+
+@media (min-width: 1920px) {
+  .hero__container {
+    left: clamp(3rem, calc(3rem + (100vw - 1920px) * .1), 10rem);
+    bottom: calc(clamp(5rem, 12vh, 15rem) + var(--hero-content-lift));
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .hero__container { width: 37vw; bottom: calc(clamp(1rem, 2vh, 2rem) + 34px + var(--hero-content-lift)); }
+  .hero__eyebrow { max-width: 9rem; }
+  .hero__accent { margin-block: .35rem; }
+  .hero__actions .theme-button { min-height: 2.75rem; padding-inline: .7rem; gap: .4rem; }
+}

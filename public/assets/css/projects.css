@@ -1,0 +1,84 @@
+.projects-preview {
+  --project-capsule-background: var(--gradient-service);
+  --project-card-width: 17rem;
+  --project-image-height: 20rem;
+  /* Nest the full rounded cap inside the photo, meeting at its widest point. */
+  --project-capsule-overlap: 50%;
+  color: var(--color-white);
+  background: var(--color-graphite);
+}
+.projects-preview__container { padding-block: var(--section-padding-block); }
+.projects-preview__intro { max-width: 52rem; }
+.projects-preview__intro .section-label { margin: 0 0 var(--space-2); }
+.projects-preview__intro .section-heading { margin: 0 0 var(--space-3); }
+.projects-preview__intro .section-heading .gradient-text { background-image: var(--gradient-light); }
+.projects-preview__intro > p:last-child { max-width: 42rem; margin: 0; color: var(--color-text-muted); font-size: var(--font-size-body); line-height: var(--line-height-body); }
+.projects-preview__grid { display: grid; grid-template-columns: repeat(2, minmax(0, var(--project-card-width))); align-items: start; justify-content: center; gap: var(--space-4); margin-top: var(--space-5); }
+.project-card { min-width: 0; }
+.project-card__image { display: block; width: 100%; height: var(--project-image-height); border-radius: var(--button-radius) var(--button-radius) 0 0; object-fit: cover; object-position: center; }
+.project-card--structural .project-card__image { object-position: center 60%; }
+.project-card--process .project-card__image { object-position: center 30%; }
+.project-card--repairs .project-card__image { object-position: center 30%; }
+.project-card__capsule { position: relative; margin-top: calc(-1 * var(--project-capsule-overlap)); min-height: 18rem; padding: 4rem 3rem; border-radius: var(--button-radius); color: var(--color-graphite); background: var(--project-capsule-background); }
+.project-card > .project-title { margin: 0 0 var(--space-3); overflow-wrap: break-word; text-align: center; }
+.project-card__capsule p { margin: 0; font-size: var(--font-size-body); line-height: var(--line-height-body); text-align: center; }
+.project-card--process { padding-top: 6rem; }
+.project-card--architectural { padding-top: 0; }
+.project-card--repairs { padding-top: 6rem; }
+@media (min-width: 1200px) {
+  .projects-preview__grid { grid-template-columns: repeat(4, minmax(0, var(--project-card-width))); gap: clamp(1.5rem, 2vw, 2rem); }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .project-card--architectural, .project-card--repairs { padding-top: 0; }
+}
+
+.projects-preview { --section-padding-block: clamp(6rem, 8vh, 7rem); --content-intro-gap: 5rem; }
+.projects-preview__grid { gap: var(--content-grid-row-gap) var(--content-grid-column-gap); margin-top: var(--content-intro-gap); }
+.project-card > .project-title { margin-bottom: var(--content-item-gap); }
+.project-card__capsule { display: flex; align-items: center; min-height: calc(18rem + 24px); padding: var(--project-capsule-padding-block) var(--project-capsule-padding-inline); }
+.project-card__capsule p { font-size: var(--font-size-item-description); }
+.project-card--alloy .project-card__capsule { padding: calc(var(--project-capsule-padding-block) - .25rem) var(--space-4); }
+
+/* Progressive enhancement: without JavaScript the approved project grid remains. */
+.projects-carousel.is-ready { --carousel-visible: 4; --carousel-gap: var(--space-5); margin-top: var(--space-5); }
+.projects-carousel.is-ready .projects-carousel__viewport { width: 100%; max-width: calc(var(--carousel-visible) * var(--project-card-width) + (var(--carousel-visible) - 1) * var(--carousel-gap)); margin-inline: auto; overflow: hidden; }
+.projects-carousel.is-ready .projects-preview__grid { display: flex; justify-content: flex-start; gap: var(--carousel-gap); margin-top: 0; transform: translateX(0); }
+.projects-carousel.is-ready .project-card { flex: 0 0 calc((100% - (var(--carousel-visible) - 1) * var(--carousel-gap)) / var(--carousel-visible)); }
+.projects-carousel .is-moving { transition: transform 400ms ease; }
+.projects-carousel__controls { display: flex; align-items: center; justify-content: center; gap: var(--space-3); margin-top: var(--space-5); }
+.projects-carousel__controls[hidden] { display: none; }
+.projects-carousel__arrow { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid var(--color-border); border-radius: var(--button-radius); color: var(--color-silver); background: transparent; }
+.projects-carousel__arrow:hover { color: var(--color-graphite); background: var(--color-silver); }
+.projects-carousel__arrow:disabled { opacity: .35; cursor: default; color: var(--color-silver); background: transparent; }
+.projects-carousel__arrow svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.projects-carousel__arrow { flex: 0 0 2.75rem; aspect-ratio: 1; border-radius: 50%; }
+.projects-carousel__rotation { min-height: 2.75rem; padding-block: .5rem; }
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .projects-carousel.is-ready { --carousel-visible: 3; --carousel-gap: var(--space-4); }
+}
+
+.projects-carousel.is-ready { --carousel-gap: var(--content-grid-column-gap); margin-top: var(--content-intro-gap); }
+
+@media (min-width: 1024px) {
+  .projects-carousel.is-ready { --carousel-visible: 4; }
+}
+
+@media (max-width: 479.98px) {
+  .projects-carousel.is-ready { --carousel-visible: 1; }
+  .projects-carousel__controls { gap: var(--space-2); }
+  .projects-carousel__rotation { padding-inline: .75rem; }
+}
+@media (max-width: 992px) {
+  .projects-carousel__viewport { touch-action: pan-y pinch-zoom; cursor: grab; }
+  .projects-carousel__viewport.is-dragging { cursor: grabbing; user-select: none; }
+}
+@media (min-width: 480px) and (max-width: 767.98px) {
+  .projects-carousel.is-ready { --carousel-visible: 2; }
+}
+@media (min-width: 768px) and (max-width: 992px) {
+  .projects-carousel.is-ready { --carousel-visible: 3; }
+}
+@media (min-width: 480px) and (max-width: 1199.98px) {
+  .projects-preview { --project-capsule-padding-inline: clamp(1.25rem, 3vw, 1.75rem); }
+}

@@ -1,0 +1,101 @@
+/* The new phone composition is independent of the approved desktop artwork. */
+.hero-mobile-menu { display: none; }
+
+@media (max-width: 992px) {
+  html, body { overflow-x: clip; scrollbar-width: none; }
+  html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; }
+  .site-header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 20;
+    background: transparent;
+  }
+  .site-header__inner {
+    min-height: 5rem;
+    padding-inline: 1.5rem;
+    gap: 1rem;
+  }
+  .brand__logo { width: 8.25rem; }
+  .desktop-navigation, .header-curve { display: none; }
+  .hero-mobile-menu { display: block; margin-left: auto; }
+  .hero-mobile-menu summary {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 9px;
+    list-style: none;
+    cursor: pointer;
+  }
+  .hero-mobile-menu summary::-webkit-details-marker { display: none; }
+  .hero-mobile-menu summary span { height: 3px; width: 100%; border-radius: 2px; background: var(--color-white); }
+  .hero-mobile-menu nav {
+    position: absolute;
+    top: 100%;
+    right: 1.5rem;
+    left: 1.5rem;
+    display: grid;
+    padding: 1rem 1.5rem;
+    background: var(--color-graphite);
+    border-radius: 1rem;
+  }
+  .hero-mobile-menu nav a { padding-block: .625rem; color: var(--color-white); text-decoration: none; font-size: var(--font-size-navigation); }
+  .hero-mobile-menu nav a:hover { color: var(--color-feature); }
+  .hero {
+    --mobile-arc-radius: 120vw;
+    --mobile-arc-top: min(28svh, max(5rem, calc(100dvh - 29rem)));
+    --mobile-copy-clearance: 3rem;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    min-height: 0;
+    height: 100vh;
+    height: 100dvh;
+    /* Center the complete copy block in the safe area below the curved edge. */
+    padding-top: calc(var(--mobile-arc-top) + var(--mobile-copy-clearance));
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    background: url("../images/welding-hero.webp") 80% top / auto 100svh no-repeat var(--color-graphite);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: var(--mobile-arc-top);
+    left: calc(-1 * var(--mobile-arc-radius));
+    width: calc(2 * var(--mobile-arc-radius));
+    height: calc(2 * var(--mobile-arc-radius));
+    border-radius: 50%;
+    background: var(--color-graphite);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: calc(var(--mobile-arc-top) + var(--mobile-arc-radius)) 0 0;
+    background: var(--color-graphite);
+  }
+  .hero__photo-shade { display: none; }
+  .hero__container { position: relative; inset: auto; width: 100%; max-width: none; padding: 0 1.5rem; }
+  .hero__content { max-width: 32rem; }
+  .hero__eyebrow { max-width: none; margin-bottom: .75rem; font-size: var(--font-size-hero-label); letter-spacing: .1em; }
+  .hero__title { font-size: var(--font-size-hero-title); line-height: 1.08; }
+  .hero__title .gradient-text { margin-top: .12em; }
+  .hero__accent { width: 3.25rem; height: 2px; margin-block: .875rem; }
+  .hero__description { max-width: 86%; margin-bottom: 1.25rem; font-size: var(--font-size-hero-body); line-height: 1.6; }
+  .hero__actions { flex-direction: column; align-items: flex-start !important; gap: .75rem; }
+  .hero__actions .theme-button { width: min(100%, var(--hero-button-width)); min-height: var(--hero-button-height); padding: .65rem 1rem; font-size: var(--font-size-hero-button); }
+}
+
+/* Wide phones and tablets retain compact copy inside the circular overlay. */
+@media (min-width: 480px) and (max-width: 992px) {
+  .hero__description { max-width: 27rem; }
+}
+
+@media (min-width: 768px) and (max-width: 992px) {
+  .hero__accent { margin-block: .65rem; }
+  .hero__description { margin-bottom: 1rem; }
+  .hero__actions { flex-direction: row; flex-wrap: nowrap !important; gap: .75rem; }
+  .hero__actions .theme-button { width: auto; flex: 1 1 0; }
+}

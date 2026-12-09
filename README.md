@@ -1,1 +1,45 @@
-# industrial-theme
+# NeruNook Industrial
+
+A fictional industrial website concept designed by [NeruNook Digital Studio](https://nerunook.com/) for portfolio and marketing presentations.
+
+The website showcases welding, metal fabrication, and manufacturing services through illustrative content. Project concepts and sample testimonials are fictional, and photographs are AI-generated illustrations. NeruNook Industrial is not an operating industrial company.
+
+## Project structure
+
+```text
+public/
+  index.html
+  assets/
+    css/
+    js/
+    images/
+    fonts/
+    vendor/bootstrap/
+```
+
+The website uses HTML, CSS, Bootstrap, vanilla JavaScript, and locally hosted Montserrat fonts. No build step is required.
+
+## Local preview
+
+Serve `public/` as the document root. With Python 3 installed, run this command from the repository root:
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1 --directory public
+```
+
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in a browser.
+
+## Website hosting
+
+The website entry point is `public/index.html`. A static host must serve the **contents of `public/`** as its site root. GitHub Pages deployment is not configured by this upload.
+
+The existing `noindex, nofollow` directive is retained. Search indexing should remain disabled until separately approved.
+
+## Local records
+
+Private provenance records, original generation masters, and review screenshots remain local under `private/`, which is excluded from Git. They are not required to run the website. `README.txt` provides the local project inventory.
+
+## Third-party notices
+
+- [Bootstrap MIT license](public/assets/vendor/bootstrap/LICENSE)
+- [Montserrat SIL Open Font License](public/assets/fonts/OFL-Montserrat.txt)

@@ -1,0 +1,2 @@
+# Preserve the approved website assets byte-for-byte across platforms.
+public/** -text
