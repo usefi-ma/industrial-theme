@@ -31,7 +31,7 @@ Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in a browser.
 
 ## Website hosting
 
-Animations are temporarily disabled by `data-motion="off"` on the `<html>` element in `public/index.html`. Set it to `data-motion="on"` and reload to restore the original entrance effects, smooth scrolling, carousel transitions, and automatic slideshows. Manual carousel controls remain available while motion is disabled.
+The original entrance effects, smooth scrolling, carousel transitions, and automatic slideshows are enabled by `data-motion="on"` on the `<html>` element in `public/index.html`. Set it to `data-motion="off"` and reload to temporarily pause motion. Manual carousel controls remain available while motion is disabled.
 
 [Open the public website](https://usefi-ma.github.io/industrial-theme/).
 
