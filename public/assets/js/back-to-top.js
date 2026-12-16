@@ -1,4 +1,5 @@
 (() => {
+  const motionDisabled = document.documentElement.dataset.motion === 'off';
   const button = document.querySelector('[data-back-to-top]');
   if (!button) return;
 
@@ -15,7 +16,7 @@
     document.querySelector('.site-header .brand')?.focus({ preventScroll: true });
     window.scrollTo({
       top: 0,
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      behavior: motionDisabled || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     });
   });
   updateVisibility();

@@ -31,6 +31,8 @@ Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in a browser.
 
 ## Website hosting
 
+Animations are temporarily disabled by `data-motion="off"` on the `<html>` element in `public/index.html`. Set it to `data-motion="on"` and reload to restore the original entrance effects, smooth scrolling, carousel transitions, and automatic slideshows. Manual carousel controls remain available while motion is disabled.
+
 [Open the public website](https://usefi-ma.github.io/industrial-theme/).
 
 The website entry point is `public/index.html`. The [GitHub Pages workflow](.github/workflows/deploy-pages.yml) deploys only the **contents of `public/`**. Changes pushed to `main` that affect the website trigger a deployment; the workflow can also be run manually from GitHub Actions.

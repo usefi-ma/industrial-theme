@@ -1,4 +1,5 @@
 (() => {
+  if (document.documentElement.dataset.motion === 'off') return;
   const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
   let frame = 0;
   let target = 0;

@@ -9,11 +9,12 @@ document.querySelectorAll('[data-project-carousel]').forEach((carousel) => {
   const rotation = carousel.querySelector('[data-project-rotation]');
   const status = carousel.querySelector('[data-project-status]');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const motionDisabled = document.documentElement.dataset.motion === 'off';
   const mobile = matchMedia('(max-width: 767.98px)');
   const arrows = Array.from(carousel.querySelectorAll('[data-project-step]'));
   let index = count;
   let moving = false;
-  let paused = reducedMotion.matches;
+  let paused = motionDisabled || reducedMotion.matches;
   let hovered = false;
   let focused = false;
   let inView = false;
@@ -46,7 +47,7 @@ document.querySelectorAll('[data-project-carousel]').forEach((carousel) => {
 
   function render(animate = false) {
     const step = cards[1].offsetLeft - cards[0].offsetLeft;
-    track.classList.toggle('is-moving', animate && !reducedMotion.matches);
+    track.classList.toggle('is-moving', animate && !motionDisabled && !reducedMotion.matches);
     track.style.transform = `translateX(${-index * step}px)`;
     const visible = Number(getComputedStyle(carousel).getPropertyValue('--carousel-visible'));
     cards.forEach((card, position) => {
@@ -62,7 +63,7 @@ document.querySelectorAll('[data-project-carousel]').forEach((carousel) => {
 
   function schedule() {
     clearTimeout(timer);
-    if (!mobile.matches && !paused && !hovered && !focused && !gesture && inView && !document.hidden) {
+    if (!motionDisabled && !mobile.matches && !paused && !hovered && !focused && !gesture && inView && !document.hidden) {
       timer = setTimeout(() => move(1), 5000);
     }
   }
@@ -92,7 +93,7 @@ document.querySelectorAll('[data-project-carousel]').forEach((carousel) => {
       const current = ((index - count) % count + count) % count;
       status.textContent = `Project ${current + 1} of ${count}: ${projects[current].querySelector('h3').textContent}`;
     }
-    settleTimer = setTimeout(settle, reducedMotion.matches ? 0 : 450);
+    settleTimer = setTimeout(settle, motionDisabled || reducedMotion.matches ? 0 : 450);
   }
 
   carousel.querySelectorAll('[data-project-step]').forEach((button) => {
@@ -134,7 +135,7 @@ document.querySelectorAll('[data-project-carousel]').forEach((carousel) => {
     let offset = Math.max(-step, Math.min(step, dx));
     if (mobile.matches && ((index === count && dx > 0) ||
         (index === lastMobileIndex() && dx < 0))) offset = 0;
-    track.style.transform = `translateX(${-index * step + offset}px)`;
+    if (!motionDisabled) track.style.transform = `translateX(${-index * step + offset}px)`;
   });
   function finishGesture(event, cancelled = false) {
     if (!gesture || event.pointerId !== gesture.id) return;
@@ -150,7 +151,7 @@ document.querySelectorAll('[data-project-carousel]').forEach((carousel) => {
     } else if (horizontal) {
       moving = true;
       render(true);
-      settleTimer = setTimeout(settle, reducedMotion.matches ? 0 : 450);
+      settleTimer = setTimeout(settle, motionDisabled || reducedMotion.matches ? 0 : 450);
     } else {
       schedule();
     }
@@ -162,7 +163,7 @@ document.querySelectorAll('[data-project-carousel]').forEach((carousel) => {
     if (matchMedia('(max-width: 992px)').matches) event.preventDefault();
   });
   function updateRotation() {
-    rotation.hidden = mobile.matches;
+    rotation.hidden = motionDisabled || mobile.matches;
     rotation.textContent = paused ? 'Play slideshow' : 'Pause slideshow';
     schedule();
   }
@@ -177,7 +178,7 @@ document.querySelectorAll('[data-project-carousel]').forEach((carousel) => {
   document.addEventListener('visibilitychange', schedule);
   mobile.addEventListener('change', () => { settle(); updateRotation(); });
   reducedMotion.addEventListener('change', () => {
-    paused = reducedMotion.matches;
+    paused = motionDisabled || reducedMotion.matches;
     settle();
     updateRotation();
   });

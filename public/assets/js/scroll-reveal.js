@@ -1,4 +1,5 @@
 (() => {
+  if (document.documentElement.dataset.motion === 'off') return;
   if (!('IntersectionObserver' in window)) return;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const targets = [];

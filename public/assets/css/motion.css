@@ -1,0 +1,24 @@
+/* Temporary motion override, controlled by data-motion on the HTML element. */
+html[data-motion="off"],
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-motion="off"] .scroll-reveal {
+  opacity: 1 !important;
+  translate: none !important;
+  scale: 1 !important;
+}
+
+html[data-motion="off"] .back-to-top:hover {
+  transform: none;
+}
+
+html[data-motion="off"] [data-project-rotation],
+html[data-motion="off"] [data-testimonial-rotation] {
+  display: none !important;
+}

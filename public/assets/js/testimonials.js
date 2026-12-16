@@ -5,8 +5,9 @@ document.querySelectorAll('[data-testimonials-slider]').forEach((slider) => {
   let activeIndex = 0;
   const viewport = slider.querySelector('.testimonials-slider__viewport');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const motionDisabled = document.documentElement.dataset.motion === 'off';
   const rotation = slider.querySelector('[data-testimonial-rotation]');
-  let paused = reducedMotion.matches;
+  let paused = motionDisabled || reducedMotion.matches;
   let autoTimer;
   let hovered = false;
   let focused = false;
@@ -14,13 +15,14 @@ document.querySelectorAll('[data-testimonials-slider]').forEach((slider) => {
 
   function scheduleRotation() {
     clearTimeout(autoTimer);
-    if (slides.length > 1 && inView && !paused && !hovered && !focused &&
+    if (!motionDisabled && slides.length > 1 && inView && !paused && !hovered && !focused &&
         !document.hidden) {
       autoTimer = setTimeout(() => showSlide(activeIndex + 1), 5000);
     }
   }
 
   function updateRotation() {
+    rotation.hidden = motionDisabled;
     rotation.textContent = paused ? 'Play slideshow' : 'Pause slideshow';
     rotation.setAttribute('aria-label', paused ? 'Play testimonial slideshow' : 'Pause testimonial slideshow');
     scheduleRotation();
@@ -74,7 +76,7 @@ document.querySelectorAll('[data-testimonials-slider]').forEach((slider) => {
   });
   document.addEventListener('visibilitychange', scheduleRotation);
   reducedMotion.addEventListener('change', () => {
-    paused = reducedMotion.matches;
+    paused = motionDisabled || reducedMotion.matches;
     updateRotation();
   });
   new IntersectionObserver(([entry]) => {
